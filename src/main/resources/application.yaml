@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: product-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: product-service
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: false
+        max.poll.interval.ms: 300000
+        session.timeout.ms: 45000
+  datasource:
+    url: jdbc:mysql://localhost:3306/dtn2509_product_service
+    username: root
+    password: Vinhtu3624@
+server:
+  port: 8181
+#kafka:
+#  topic:
+#    product-lock-requested: product_lock_requested
